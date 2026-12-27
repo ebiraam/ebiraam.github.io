@@ -1,0 +1,76 @@
+[hidden] { display: none !important; }
+
+.admin { max-width: 46rem; padding-block: 2rem 6rem; }
+.admin h1 { margin-bottom: 1rem; font-size: clamp(1.9rem, 5vw, 2.75rem); }
+
+.status { min-height: 1.6em; font-weight: 600; }
+.status.error { color: #b3172b; }
+@media (prefers-color-scheme: dark) { .status.error { color: #ff9ba6; } }
+
+form { display: grid; gap: 0.4rem; margin-bottom: 2rem; }
+label { margin-top: 0.9rem; font-weight: 700; }
+label.check { display: flex; align-items: center; gap: 0.6rem; font-weight: 400; }
+.check input { width: 1.2rem; height: 1.2rem; margin: 0; }
+
+input:not([type="checkbox"]), textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid var(--quiet);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+textarea { resize: vertical; }
+#preview { width: 100%; margin-top: 0.75rem; border: 1px solid var(--line); }
+
+form .button { justify-self: start; margin-top: 1.25rem; }
+button:disabled { opacity: 0.55; cursor: wait; }
+
+.plain {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.plain:disabled { cursor: default; }
+
+.tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+.tabs button {
+  padding: 0.55rem 1.1rem;
+  border: 1.5px solid var(--quiet);
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabs button[aria-pressed="true"] { border-color: var(--action); background: var(--action); color: var(--on-action); }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.bar h1 { margin: 0; }
+.bar + .quiet { margin-top: 1rem; }
+.bar.start { justify-content: flex-start; margin-top: 1rem; }
+.bar.start .button { margin: 0; }
+
+.items { margin: 2rem 0 0; padding: 0; list-style: none; }
+.items li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.25rem 1.25rem;
+  align-items: center;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.items img, .items .none { width: 7rem; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; background: var(--band); }
+.items li.plain-row { grid-template-columns: 1fr; }
+.items h2 { font-size: 1.2rem; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.items .tools { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+
+details { border-top: 1px solid var(--line); padding-top: 1rem; }
+summary { font-weight: 700; cursor: pointer; }

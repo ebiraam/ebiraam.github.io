@@ -9,133 +9,113 @@
   <meta property="og:title" content="Ibrahim Mosavi, web developer">
   <meta property="og:description" content="Front-end and WordPress developer in Tampere, Finland.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ebiraam.github.io/">
+  <script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script type="module" src="script.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top wrap">
-    <a class="home" href="#main">Ibrahim Mosavi</a>
+    <a class="home" href="./">Ibrahim Mosavi</a>
     <nav aria-label="Main">
-      <a href="#project">Project</a>
       <a href="#work">What I do</a>
-      <a href="#skills">Skills</a>
-      <a href="#background">Background</a>
+      <a href="#projects">Projects</a>
+      <a href="blog/">Blog</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between light and dark"></button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero wrap">
-      <h1 class="frame" id="frame">
-        Ibrahim <br>Mosavi
-        <span class="handle tl" aria-hidden="true"></span>
-        <span class="handle tr" aria-hidden="true"></span>
-        <span class="handle bl" aria-hidden="true"></span>
-        <span class="handle br" aria-hidden="true"></span>
-        <span class="size" id="size" aria-hidden="true"></span>
-      </h1>
-      <div class="intro">
-        <p class="lead">I turn designs into clean, fast websites that work on every screen.</p>
-        <p>Front-end and WordPress developer in Tampere, Finland. Available full-time from May 2027, or earlier.</p>
-        <p class="actions">
-          <a class="button" href="#contact">Get in touch</a>
-          <a href="#project">See my work</a>
-        </p>
+    <div class="story wrap">
+      <div class="stage" id="stage">
+        <img src="images/ibrahim-mosavi.png" width="410" height="410" alt="Portrait of Ibrahim Mosavi">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="panels">
+        <section class="panel">
+          <h1>Ibrahim <br>Mosavi</h1>
+          <p class="lead">Web developer in Tampere, Finland. I turn designs into clean, fast websites.</p>
+          <p class="actions">
+            <a class="button" href="#projects">See my work</a>
+            <a href="#contact">Get in touch</a>
+          </p>
+        </section>
+        <section class="panel" id="work">
+          <h2>WordPress, built to fit</h2>
+          <p class="lead">I build and customize themes and plugins, and use ACF Pro to make content easy to manage for the people who run the site.</p>
+        </section>
+        <section class="panel">
+          <h2>From Figma to every screen</h2>
+          <p class="lead">I turn Figma designs into responsive websites with HTML, CSS and JavaScript.</p>
+        </section>
+        <section class="panel">
+          <h2>Deployed and looked after</h2>
+          <p class="lead">I put websites on servers over SSH, maintain them, and find and fix technical problems when they come up.</p>
+        </section>
+        <section class="panel">
+          <h2>Small games, for the fun of it</h2>
+          <p class="lead">I made small 2D and 3D games in Unity to learn programming and game logic.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="wrap section" id="projects">
+      <h2>Projects</h2>
+      <div class="projects" id="project-list">
+        <noscript><p>Turn on JavaScript to see my projects, or visit <a href="https://turkinpippurikorkalovaara.fi/en">Turkinpippuri Korkalovaara</a>, a restaurant website I made.</p></noscript>
       </div>
     </section>
 
-    <section class="wrap section" id="project">
-      <h2>Project</h2>
-      <article>
-        <a class="shot" href="https://turkinpippurikorkalovaara.fi/en"><img src="images/turkinpippuri.jpg" width="1264" height="656" alt="Turkinpippuri Korkalovaara website home page"></a>
-        <h3>Turkinpippuri Korkalovaara</h3>
-        <p>A website for a pizza and kebab restaurant in Rovaniemi, in Finnish and English. Visitors can browse the menu by category, compare prices by size, find the restaurant on a map and call to order.</p>
-        <p class="quiet">React, Vite and Tailwind CSS, 2026</p>
-        <p><a href="https://turkinpippurikorkalovaara.fi/en">Visit the restaurant’s website</a></p>
-      </article>
-    </section>
-
-    <section class="wrap section ruled" id="work">
-      <h2>What I do</h2>
-      <div class="rows">
-        <article>
-          <h3>WordPress themes and plugins</h3>
-          <p>I build and customize themes and plugins, and use ACF Pro to make content easy to manage for the people who run the site.</p>
-        </article>
-        <article>
-          <h3>Figma to front end</h3>
-          <p>I turn Figma designs into responsive websites with HTML, CSS and JavaScript.</p>
-        </article>
-        <article>
-          <h3>Deployment and upkeep</h3>
-          <p>I deploy and maintain websites on servers over SSH, and find and fix technical problems when they come up.</p>
-        </article>
-        <article>
-          <h3>Small games in Unity</h3>
-          <p>I made small 2D and 3D games as personal projects, to learn programming and game logic.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="band" id="skills">
+    <section class="band" id="blog">
       <div class="wrap section">
-        <h2>Skills</h2>
-        <dl class="skills">
+        <div class="heading">
+          <h2>From the blog</h2>
+          <a href="blog/">All articles</a>
+        </div>
+        <div class="posts" id="post-list"></div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="about">
+      <h2>About me</h2>
+      <div class="about">
+        <div>
+          <img src="images/ibrahim-mosavi.png" width="410" height="410" alt="" loading="lazy">
+          <p class="statement">I’m curious, I learn new technologies fast, and I like working in a team.</p>
+          <p class="statement">I’m available full-time from May 2027, or earlier.</p>
+        </div>
+        <dl class="facts">
           <div><dt>Front end</dt><dd>HTML, CSS, JavaScript, jQuery, responsive design</dd></div>
           <div><dt>WordPress</dt><dd>Custom themes and plugins, ACF Pro, content management</dd></div>
           <div><dt>Tools</dt><dd>Git and GitHub, VS Code, Figma, AI coding tools</dd></div>
           <div><dt>Servers and IT</dt><dd>Linux servers over SSH, command line, Microsoft 365, networking basics</dd></div>
           <div><dt>Also</dt><dd>Unity 2D and 3D basics, SEO basics</dd></div>
           <div><dt>Learning next</dt><dd>More React, and TypeScript</dd></div>
+          <div><dt>Education</dt><dd>Vocational Qualification in ICT, ICT Technician. REDU Vocational College, Rovaniemi, 2022–2025</dd></div>
+          <div><dt>Languages</dt><dd>Persian (native), English (B2), Finnish (B1, improving)</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="wrap section" id="background">
-      <h2>Background</h2>
-      <div class="columns">
-        <div>
-          <h3>ICT Technician</h3>
-          <p>Vocational Qualification in Information and Communications Technology, with a focus on web development and practical IT skills.</p>
-          <p class="quiet">REDU Vocational College, Rovaniemi, 2022–2025</p>
-        </div>
-        <div>
-          <h3>Languages</h3>
-          <ul class="languages">
-            <li><span>Persian</span><span>Native</span></li>
-            <li><span>English</span><span>B2, fluent at work</span></li>
-            <li><span>Finnish</span><span>B1, improving</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap section contact" id="contact">
-      <h2>Contact</h2>
-      <div>
-        <p class="lead">Looking for a web developer? I’d like to hear about it.</p>
-        <p class="actions"><a class="button" href="mailto:Redu.ebiraam@gmail.com">Redu.ebiraam@gmail.com</a> <a href="https://github.com/ebiraam">GitHub</a></p>
+    <section class="band contact" id="contact">
+      <div class="wrap section">
+        <h2>Looking for a web developer?</h2>
+        <a class="mail" href="mailto:Redu.ebiraam@gmail.com">Redu.ebiraam@gmail.com</a>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
     <p>Ibrahim Mosavi, Tampere</p>
+    <p><a href="https://github.com/ebiraam">GitHub</a></p>
   </footer>
-
-  <script>
-// Show the name frame's real size, and keep it current as the window resizes.
-const frame = document.getElementById("frame");
-const size = document.getElementById("size");
-
-function showSize() {
-  size.textContent = `${frame.offsetWidth} × ${frame.offsetHeight}`;
-}
-
-showSize();
-new ResizeObserver(showSize).observe(frame);
-  </script>
 </body>
 </html>

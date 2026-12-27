@@ -1,6 +1,10 @@
 # Ibrahim Mosavi: portfolio
 
-My portfolio website, built with plain HTML, CSS and JavaScript. There is no build step: open `index.html` in a browser to view it.
+My portfolio website and blog, built with plain HTML, CSS and JavaScript. There is no build step and there are no dependencies.
 
-- `index.html`: content, plus the small script for the size label on the name
-- `style.css`: layout and colors, including dark mode
+- `index.html`, `style.css`, `script.js`: the home page
+- `particles.js`: the WebGL particle scene
+- `site.js`: the theme switch, article text and article covers
+- `projects.json`: the projects
+- `blog/`: the blog, with its articles in `posts.json`
+- `admin/`: a page for editing projects and articles. It saves to this repository through the GitHub API and needs a GitHub access token.

@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Turkinpippuri Korkalovaara",
+    "description": "A website for a pizza and kebab restaurant in Rovaniemi, in Finnish and English. Visitors can browse the menu by category, compare prices by size, find the restaurant on a map and call to order.",
+    "tech": "React, Vite, Tailwind CSS",
+    "year": "2026",
+    "link": "https://turkinpippurikorkalovaara.fi/en",
+    "image": "images/turkinpippuri.jpg"
+  }
+]
