@@ -1,5 +1,5 @@
-import { el, getJSON, isDark, postCard, webLink } from "./site.js?v=6";
-import { startScene } from "./particles.js?v=6";
+import { el, getJSON, isDark, localized, postCard, say, webLink } from "./site.js?v=7";
+import { startScene } from "./particles.js?v=7";
 
 const stage = document.getElementById("stage");
 startScene({
@@ -9,24 +9,27 @@ startScene({
   isDark,
 }).then(() => stage.classList.add("live")).catch((error) => console.info("Showing the photo instead:", error.message));
 
-function projectCard(project) {
+function projectCard(original) {
+  const project = localized(original);
   const link = webLink(project.link);
   const card = el("article", "project");
   if (project.image) {
     const image = el("img");
-    image.src = project.image;
-    image.alt = `Screenshot of ${project.title}`;
+    image.src = new URL(project.image, import.meta.url).href;
+    image.alt = say(`Screenshot of ${project.title}`, `Kuvakaappaus: ${project.title}`);
     image.loading = "lazy";
     const shot = el(link ? "a" : "div", "shot", image);
     if (link) shot.href = link;
     card.append(shot);
   }
   const text = el("div", "project-text", el("h3", "", project.title));
-  const more = el("div", "", project.description ? el("p", "", project.description) : "");
+  const description = el("p", "", project.description);
+  description.lang = project.lang;
+  const more = el("div", "", project.description ? description : "");
   const details = [project.tech, project.year].filter(Boolean).join(", ");
   if (details) more.append(el("p", "quiet", details));
   if (link) {
-    const visit = el("a", "", `Visit ${project.title}`);
+    const visit = el("a", "", say(`Visit ${project.title}`, `Avaa ${project.title}`));
     visit.href = link;
     more.append(el("p", "", visit));
   }
@@ -42,7 +45,7 @@ async function fill(id, path, make, limit = Infinity) {
     if (items.length) list.replaceChildren(...items.slice(0, limit).map(make));
     else list.closest("section").hidden = true;
   } catch {
-    list.replaceChildren(el("p", "", "This part couldn’t be loaded. Please refresh the page to try again."));
+    list.replaceChildren(el("p", "", say("This part couldn’t be loaded. Please refresh the page to try again.", "Tätä osaa ei voitu ladata. Yritä uudelleen päivittämällä sivu.")));
   }
 }
 

@@ -1,6 +1,11 @@
 // Shared by every public page: theme switch, safe element helpers, blog text and covers.
 
 const root = document.documentElement;
+
+// The site is in English, with a Finnish copy under fi/.
+export const finnish = root.lang === "fi";
+export const say = (english, suomi) => (finnish ? suomi : english);
+export const localized = (item) => (finnish && item.fi ? { ...item, ...item.fi, lang: "fi" } : { ...item, lang: "en" });
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 export const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : systemDark.matches);
 
@@ -52,14 +57,14 @@ export async function getJSON(path) {
   return response.json();
 }
 
-export const postAddress = (post) => new URL(`blog/post.html?p=${encodeURIComponent(post.slug)}`, import.meta.url).href;
+export const postAddress = (post) => new URL(`${finnish ? "fi/" : ""}blog/post.html?p=${encodeURIComponent(post.slug)}`, import.meta.url).href;
 
 export function niceDate(value) {
   const date = new Date(`${value}T12:00:00`);
-  return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString(say("en-GB", "fi-FI"), { day: "numeric", month: "long", year: "numeric" });
 }
 
-export const readingTime = (post) => `${Math.max(1, Math.round(post.body.split(/\s+/).length / 200))} min read`;
+export const readingTime = (post) => `${Math.max(1, Math.round(post.body.split(/\s+/).length / 200))} ${say("min read", "min lukuaika")}`;
 
 // **bold**, *italic* and [links](https://…) inside a line of text.
 function inline(text) {
@@ -104,13 +109,16 @@ export function cover(post) {
   return image;
 }
 
-export function postCard(post, heading = "h2") {
+export function postCard(original, heading = "h2") {
+  const post = localized(original);
   const link = el("a", "", post.title);
   link.href = postAddress(post);
-  return el("article", "post-card",
+  const card = el("article", "post-card",
     cover(post),
     el("div", "",
       el(heading, "", link),
       el("p", "", post.summary),
       el("p", "quiet", [niceDate(post.date), readingTime(post)].filter(Boolean).join(", "))));
+  card.querySelectorAll(`${heading}, p:not(.quiet)`).forEach((text) => (text.lang = post.lang));
+  return card;
 }

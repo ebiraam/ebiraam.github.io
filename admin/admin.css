@@ -73,3 +73,5 @@ button:disabled { opacity: 0.55; cursor: wait; }
 
 details { border-top: 1px solid var(--line); padding-top: 1rem; }
 summary { font-weight: 700; cursor: pointer; }
+#post-form details { margin-top: 1.5rem; }
+#post-form details label { display: block; margin-bottom: 0.35rem; }

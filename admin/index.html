@@ -9,8 +9,8 @@
   <title>Admin | Ibrahim Mosavi</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&display=swap">
-  <link rel="stylesheet" href="../style.css?v=6">
-  <link rel="stylesheet" href="admin.css?v=6">
+  <link rel="stylesheet" href="../style.css?v=7">
+  <link rel="stylesheet" href="admin.css?v=7">
 </head>
 <body>
   <header class="top wrap">
@@ -79,6 +79,19 @@
         <textarea id="post-body" rows="20" required aria-describedby="post-help"></textarea>
         <p class="quiet" id="post-help">Leave an empty line between paragraphs. Start a line with ## for a heading, - for a list or &gt; for a quote. Use **bold**, *italic* and [link text](https://address).</p>
 
+        <details>
+          <summary>Finnish version (optional)</summary>
+          <p class="quiet">Without it, the Finnish site shows this article in English.</p>
+          <label for="post-fi-title">Title in Finnish</label>
+          <input id="post-fi-title" lang="fi" maxlength="120">
+
+          <label for="post-fi-summary">Summary in Finnish</label>
+          <textarea id="post-fi-summary" lang="fi" rows="2" maxlength="240"></textarea>
+
+          <label for="post-fi-body">Article in Finnish</label>
+          <textarea id="post-fi-body" lang="fi" rows="20"></textarea>
+        </details>
+
         <div class="bar start">
           <button class="button" type="submit">Save article</button>
           <button class="plain" id="post-cancel" type="button">Cancel</button>
@@ -94,6 +107,9 @@
 
         <label for="description">Description</label>
         <textarea id="description" rows="5" required maxlength="600"></textarea>
+
+        <label for="description-fi">Description in Finnish (optional)</label>
+        <textarea id="description-fi" lang="fi" rows="5" maxlength="600"></textarea>
 
         <label for="tech">Made with</label>
         <input id="tech" maxlength="120" placeholder="WordPress, ACF Pro">
@@ -116,6 +132,6 @@
     </section>
   </main>
 
-  <script src="admin.js?v=6"></script>
+  <script src="admin.js?v=7"></script>
 </body>
 </html>

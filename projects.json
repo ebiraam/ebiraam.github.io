@@ -5,6 +5,10 @@
     "tech": "React, Vite, Tailwind CSS",
     "year": "2026",
     "link": "https://turkinpippurikorkalovaara.fi/en",
-    "image": "images/turkinpippuri.jpg"
+    "image": "images/turkinpippuri.jpg",
+    "fi": {
+      "description": "Verkkosivusto rovaniemeläiselle pizza- ja kebabravintolalle suomeksi ja englanniksi. Kävijät voivat selata ruokalistaa kategorioittain, vertailla hintoja koon mukaan, löytää ravintolan kartalta ja tilata soittamalla.",
+      "link": "https://turkinpippurikorkalovaara.fi/fi"
+    }
   }
 ]

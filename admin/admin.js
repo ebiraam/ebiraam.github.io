@@ -176,6 +176,7 @@ function edit(i) {
   const project = store.projects.items[i] || {};
   $("editor-title").textContent = i < 0 ? "Add project" : "Edit project";
   for (const field of ["title", "description", "tech", "year", "link"]) $(field).value = project[field] || "";
+  $("description-fi").value = project.fi?.description || "";
   if (i < 0) $("year").value = new Date().getFullYear();
   $("image").value = "";
   $("preview").hidden = !project.image;
@@ -192,6 +193,7 @@ function editPost(i) {
   $("post-summary").value = post.summary || "";
   $("post-body").value = post.body || "";
   $("post-date").value = post.date || new Date().toLocaleDateString("sv-SE");
+  for (const field of ["title", "summary", "body"]) $(`post-fi-${field}`).value = post.fi?.[field] || "";
   $("post-image").value = "";
   $("post-preview").hidden = !post.image;
   if (post.image) $("post-preview").src = freshImages[post.image] || `../${post.image}`;
@@ -238,6 +240,9 @@ $("project-form").addEventListener("submit", async (event) => {
   const project = { ...(store.projects.items[editing] || {}) };
   for (const field of ["title", "description", "tech", "year"]) project[field] = $(field).value.trim();
   project.link = link;
+  const finnish = $("description-fi").value.trim();
+  if (finnish) project.fi = { ...project.fi, description: finnish };
+  else delete project.fi;
   if (!project.title || !project.description) return say("Add a project name and a description.", true);
 
   const saved = await run("Saving…", async () => {
@@ -267,6 +272,14 @@ $("post-form").addEventListener("submit", async (event) => {
   const post = { slug: "", ...(items[editing] || {}) };
   for (const field of ["title", "summary", "date", "body"]) post[field] = $(`post-${field}`).value.trim();
   if (!post.title || !post.summary || !post.body) return say("Add a title, a summary and the article text.", true);
+  const finnish = Object.fromEntries(["title", "summary", "body"].map((field) => [field, $(`post-fi-${field}`).value.trim()]));
+  const filled = Object.values(finnish).filter(Boolean).length;
+  if (filled && filled < 3) {
+    $("post-fi-title").closest("details").open = true;
+    return say("The Finnish version needs a title, a summary and the article text. Fill in all three or leave them all empty.", true);
+  }
+  if (filled) post.fi = finnish;
+  else delete post.fi;
   if (!post.slug) {
     const base = slugify(post.title, "article");
     post.slug = base;
