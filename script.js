@@ -1,5 +1,5 @@
-import { el, getJSON, isDark, postCard, webLink } from "./site.js?v=5";
-import { startScene } from "./particles.js?v=5";
+import { el, getJSON, isDark, postCard, webLink } from "./site.js?v=6";
+import { startScene } from "./particles.js?v=6";
 
 const stage = document.getElementById("stage");
 startScene({

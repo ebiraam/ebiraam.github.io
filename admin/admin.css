@@ -22,7 +22,7 @@ input:not([type="checkbox"]), textarea {
   font: inherit;
 }
 textarea { resize: vertical; }
-#preview { width: 100%; margin-top: 0.75rem; border: 1px solid var(--line); }
+#preview, #post-preview { width: 100%; margin-top: 0.75rem; border: 1px solid var(--line); }
 
 form .button { justify-self: start; margin-top: 1.25rem; }
 button:disabled { opacity: 0.55; cursor: wait; }
@@ -68,7 +68,6 @@ button:disabled { opacity: 0.55; cursor: wait; }
   border-top: 1px solid var(--line);
 }
 .items img, .items .none { width: 7rem; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; background: var(--band); }
-.items li.plain-row { grid-template-columns: 1fr; }
 .items h2 { font-size: 1.2rem; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .items .tools { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 

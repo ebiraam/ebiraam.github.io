@@ -93,46 +93,22 @@ export function article(text) {
   });
 }
 
-// Every article gets its own cover: a field of dots shaped by waves, seeded by the article's name.
-export function cover(slug) {
-  const canvas = el("canvas", "cover");
-  canvas.setAttribute("aria-hidden", "true");
-  let seed = 7;
-  for (const letter of slug) seed = (seed * 31 + letter.charCodeAt(0)) >>> 0;
-  const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
-  const sources = Array.from({ length: 3 }, () => ({ x: random() * 1.6, y: random(), f: 9 + random() * 13, p: random() * 6 }));
-  const [back, main, spot] = [
-    ["#1f5bff", "#ffffff", "#ffb08f"],
-    ["#f2643a", "#fff3ec", "#17212e"],
-    ["#b9dcff", "#1446d8", "#f2643a"],
-    ["#24406e", "#a9ccff", "#ff8a5c"],
-  ][Math.floor(seed / 4) % 4];
-  const paint = () => {
-    canvas.width = 960;
-    canvas.height = 600;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = back;
-    ctx.fillRect(0, 0, 960, 600);
-    for (let y = 15; y < 600; y += 30) {
-      for (let x = 15; x < 960; x += 30) {
-        const height = sources.reduce((sum, s) => sum + Math.sin(Math.hypot(x / 600 - s.x, y / 600 - s.y) * s.f + s.p), 0) / 3;
-        const r = 1.5 + 13 * Math.max(0, height * 0.5 + 0.5) ** 1.8;
-        ctx.fillStyle = height > 0.72 ? spot : main;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, 7);
-        ctx.fill();
-      }
-    }
-  };
-  paint();
-  return canvas;
+// The article's picture. Articles without one are shown as text only.
+export function cover(post) {
+  if (!post.image) return undefined;
+  const image = el("img", "cover");
+  image.src = new URL(post.image, import.meta.url).href;
+  image.alt = "";
+  image.width = 960;
+  image.height = 600;
+  return image;
 }
 
 export function postCard(post, heading = "h2") {
   const link = el("a", "", post.title);
   link.href = postAddress(post);
   return el("article", "post-card",
-    cover(post.slug),
+    cover(post),
     el("div", "",
       el(heading, "", link),
       el("p", "", post.summary),

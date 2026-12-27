@@ -125,7 +125,6 @@ function draw() {
   document.querySelectorAll("[data-kind]").forEach((tab) => tab.setAttribute("aria-pressed", tab.dataset.kind === kind));
   $("items").replaceChildren(...items.map((project, i) => {
     const row = document.createElement("li");
-    if (kind === "posts") row.className = "plain-row";
     const picture = document.createElement(project.image ? "img" : "div");
     if (project.image) {
       picture.src = freshImages[project.image] || `../${project.image}`;
@@ -145,7 +144,7 @@ function draw() {
       button("Remove", project.title, () => remove(i)),
     );
     text.append(name, tools);
-    row.append(...(kind === "posts" ? [text] : [picture, text]));
+    row.append(picture, text);
     return row;
   }));
   if (!items.length) {
@@ -193,6 +192,9 @@ function editPost(i) {
   $("post-summary").value = post.summary || "";
   $("post-body").value = post.body || "";
   $("post-date").value = post.date || new Date().toLocaleDateString("sv-SE");
+  $("post-image").value = "";
+  $("post-preview").hidden = !post.image;
+  if (post.image) $("post-preview").src = freshImages[post.image] || `../${post.image}`;
   say("");
   show("post-editor");
   $("post-title").focus();
@@ -200,7 +202,7 @@ function editPost(i) {
 
 const slugify = (text, fallback) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || fallback;
 
-// Shrink large screenshots so the website stays fast.
+// Shrink large pictures so the website stays fast.
 async function shrink(file) {
   const picture = await createImageBitmap(file);
   const scale = Math.min(1, 1400 / picture.width);
@@ -214,17 +216,17 @@ async function shrink(file) {
   return new Promise((done) => canvas.toBlob(done, "image/jpeg", 0.85));
 }
 
-$("image").addEventListener("change", async () => {
-  const file = $("image").files[0];
+for (const [input, preview] of [["image", "preview"], ["post-image", "post-preview"]]) $(input).addEventListener("change", async () => {
+  const file = $(input).files[0];
   if (!file) return;
   try {
     newImage = await shrink(file);
-    $("preview").src = URL.createObjectURL(newImage);
-    $("preview").hidden = false;
+    $(preview).src = URL.createObjectURL(newImage);
+    $(preview).hidden = false;
     say("");
   } catch {
     newImage = null;
-    $("image").value = "";
+    $(input).value = "";
     say("That file couldn’t be opened as an image. Choose a PNG, JPEG or WebP.", true);
   }
 });
@@ -270,8 +272,19 @@ $("post-form").addEventListener("submit", async (event) => {
     post.slug = base;
     for (let n = 2; items.some((other) => other.slug === post.slug); n++) post.slug = `${base}-${n}`;
   }
-  const next = editing < 0 ? [post, ...items] : items.map((other, n) => (n === editing ? post : other));
-  if (!(await run("Saving…", () => saveList(next, `${editing < 0 ? "Add" : "Update"} article: ${post.title}`)))) return;
+  const saved = await run("Saving…", async () => {
+    if (newImage) {
+      const path = `images/blog/${post.slug}-${Date.now()}.jpg`;
+      await put(path, toBase64(new Uint8Array(await newImage.arrayBuffer())), `Add picture: ${post.title}`);
+      freshImages[path] = $("post-preview").src;
+      post.image = path;
+      newImage = null;
+      if (editing >= 0) items[editing].image = path;
+    }
+    const next = editing < 0 ? [post, ...items] : items.map((other, n) => (n === editing ? post : other));
+    await saveList(next, `${editing < 0 ? "Add" : "Update"} article: ${post.title}`);
+  });
+  if (!saved) return;
   draw();
   show("manage");
   say(`Saved “${post.title}”. It will be on your website in about a minute.`);

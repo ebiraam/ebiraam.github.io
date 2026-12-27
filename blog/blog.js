@@ -1,4 +1,4 @@
-import { article, cover, el, getJSON, niceDate, postCard, readingTime } from "../site.js?v=5";
+import { article, cover, el, getJSON, niceDate, postCard, readingTime } from "../site.js?v=6";
 
 const list = document.getElementById("posts");
 const page = document.getElementById("post");
@@ -23,12 +23,12 @@ try {
     } else {
       document.title = `${post.title} | Ibrahim Mosavi`;
       document.querySelector('meta[name="description"]').content = post.summary;
-      page.replaceChildren(
+      page.replaceChildren(...[
         el("h1", "", post.title),
         el("p", "quiet", [niceDate(post.date), readingTime(post)].filter(Boolean).join(", ")),
-        cover(post.slug),
+        cover(post),
         el("div", "body", ...article(post.body)),
-      );
+      ].filter(Boolean));
       const others = [...posts.slice(at + 1), ...posts.slice(0, at)].slice(0, 2);
       if (others.length) {
         document.getElementById("next-posts").replaceChildren(...others.map((other) => postCard(other, "h3")));

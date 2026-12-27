@@ -4,7 +4,7 @@ My portfolio website and blog, built with plain HTML, CSS and JavaScript. There 
 
 - `index.html`, `style.css`, `script.js`: the home page
 - `particles.js`: the WebGL particle scene
-- `site.js`: the theme switch, article text and article covers
+- `site.js`: the theme switch, article text and article pictures
 - `projects.json`: the projects
 - `blog/`: the blog, with its articles in `posts.json`
 - `admin/`: a page for editing projects and articles. It saves to this repository through the GitHub API and needs a GitHub access token.

@@ -9,8 +9,8 @@
   <title>Admin | Ibrahim Mosavi</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&display=swap">
-  <link rel="stylesheet" href="../style.css?v=5">
-  <link rel="stylesheet" href="admin.css?v=5">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="admin.css?v=6">
 </head>
 <body>
   <header class="top wrap">
@@ -71,6 +71,10 @@
         <label for="post-date">Date</label>
         <input id="post-date" type="date" required>
 
+        <label for="post-image">Picture (optional)</label>
+        <input id="post-image" type="file" accept="image/png,image/jpeg,image/webp">
+        <img id="post-preview" alt="Selected picture" hidden>
+
         <label for="post-body">Article</label>
         <textarea id="post-body" rows="20" required aria-describedby="post-help"></textarea>
         <p class="quiet" id="post-help">Leave an empty line between paragraphs. Start a line with ## for a heading, - for a list or &gt; for a quote. Use **bold**, *italic* and [link text](https://address).</p>
@@ -112,6 +116,6 @@
     </section>
   </main>
 
-  <script src="admin.js?v=5"></script>
+  <script src="admin.js?v=6"></script>
 </body>
 </html>
