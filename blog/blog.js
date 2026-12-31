@@ -1,4 +1,4 @@
-import { article, cover, el, getJSON, localized, niceDate, postCard, readingTime, say } from "../site.js?v=7";
+import { article, cover, el, getJSON, localized, niceDate, postCard, readingTime, say } from "../site.js?v=8";
 
 const list = document.getElementById("posts");
 const page = document.getElementById("post");

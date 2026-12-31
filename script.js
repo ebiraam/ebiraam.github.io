@@ -1,5 +1,5 @@
-import { el, getJSON, isDark, localized, postCard, say, webLink } from "./site.js?v=7";
-import { startScene } from "./particles.js?v=7";
+import { el, getJSON, isDark, localized, postCard, say, webLink } from "./site.js?v=8";
+import { startScene } from "./particles.js?v=8";
 
 const stage = document.getElementById("stage");
 startScene({
@@ -29,7 +29,9 @@ function projectCard(original) {
   const details = [project.tech, project.year].filter(Boolean).join(", ");
   if (details) more.append(el("p", "quiet", details));
   if (link) {
-    const visit = el("a", "", say(`Visit ${project.title}`, `Avaa ${project.title}`));
+    const visit = el("a", "", link.startsWith("https://github.com/")
+      ? say(`See ${project.title} on GitHub`, `Katso ${project.title} GitHubissa`)
+      : say(`Visit ${project.title}`, `Avaa ${project.title}`));
     visit.href = link;
     more.append(el("p", "", visit));
   }

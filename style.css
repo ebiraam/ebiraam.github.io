@@ -142,6 +142,13 @@ main { overflow-x: clip; }
 .heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: clamp(2rem, 4.5vw, 4rem); }
 .section .heading h2 { margin: 0; }
 
+/* Experience */
+.section .intro { margin: calc(clamp(2rem, 4.5vw, 4rem) * -0.5) 0 clamp(2rem, 4.5vw, 4rem); font-size: 1.2rem; }
+.cases { display: grid; gap: 2.5rem; }
+.case { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.case h3 { margin-bottom: 0.75rem; }
+.case p:last-child { margin: 0; }
+
 /* Projects */
 .projects { display: grid; gap: clamp(3.5rem, 7vw, 6rem) 2.5rem; }
 .shot { display: block; overflow: hidden; border-radius: 8px; background: var(--band); }
@@ -194,7 +201,7 @@ footer p { margin: 0; }
   .projects { grid-template-columns: 1fr 1fr; }
   .project:first-child { grid-column: 1 / -1; }
   .project:first-child .project-text { grid-template-columns: 1fr 1.2fr; }
-  .posts { grid-template-columns: repeat(3, 1fr); }
+  .posts, .cases { grid-template-columns: repeat(3, 1fr); }
   .posts.all { grid-template-columns: 1fr 1fr; }
   .facts div { grid-template-columns: 9rem 1fr; }
 }

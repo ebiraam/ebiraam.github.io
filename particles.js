@@ -262,7 +262,7 @@ export async function startScene({ canvas, image, panels, isDark }) {
   function build() {
     shapes.forEach((shape) => { gl.deleteBuffer(shape.position); gl.deleteBuffer(shape.color); });
     const colors = palette(isDark());
-    shapes = [portrait(image, isDark()), blocks(colors), frames(colors), servers(colors), cubes(colors)].map((points) => {
+    shapes = [portrait(image, isDark()), servers(colors), blocks(colors), frames(colors), cubes(colors)].map((points) => {
       const { position, color } = pack(points, count);
       return { position: upload(position), color: upload(color) };
     });

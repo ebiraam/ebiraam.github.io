@@ -10,5 +10,41 @@
       "description": "Verkkosivusto rovaniemeläiselle pizza- ja kebabravintolalle suomeksi ja englanniksi. Kävijät voivat selata ruokalistaa kategorioittain, vertailla hintoja koon mukaan, löytää ravintolan kartalta ja tilata soittamalla.",
       "link": "https://turkinpippurikorkalovaara.fi/fi"
     }
+  },
+  {
+    "title": "Pixel Fury",
+    "description": "A pixel art fighting game that runs in the browser. Play against the computer or a friend beside you, with a keyboard, controller or touch.",
+    "tech": "JavaScript, made with AI coding tools",
+    "year": "2026",
+    "link": "https://ebiraam.github.io/pixel-fury/",
+    "image": "images/projects/pixel-fury.jpg",
+    "fi": {
+      "description": "Selaimessa toimiva pikselitaistelupeli. Pelaa tietokonetta tai vieressä istuvaa kaveria vastaan näppäimistöllä, ohjaimella tai kosketusnäytöllä.",
+      "tech": "JavaScript, tehty tekoälytyökalujen avulla"
+    }
+  },
+  {
+    "title": "Iron Borders",
+    "description": "A real-time strategy game for PC and phone. Build a base, raise an army and play with friends over the same Wi-Fi or online.",
+    "tech": "JavaScript, made with AI coding tools",
+    "year": "2026",
+    "link": "https://github.com/ebiraam/iron-borders",
+    "image": "images/projects/iron-borders.png",
+    "fi": {
+      "description": "Reaaliaikainen strategiapeli tietokoneelle ja puhelimelle. Rakenna tukikohta, kokoa armeija ja pelaa kavereiden kanssa samassa Wi-Fi-verkossa tai netissä.",
+      "tech": "JavaScript, tehty tekoälytyökalujen avulla"
+    }
+  },
+  {
+    "title": "Neon Shadow Fighters",
+    "description": "A 2D fighting game with super moves and controller support. Play alone, with a friend on one PC, or online.",
+    "tech": "JavaScript, made with AI coding tools",
+    "year": "2026",
+    "link": "https://github.com/ebiraam/neon-shadow-fighters",
+    "image": "images/projects/neon-shadow-fighters.jpg",
+    "fi": {
+      "description": "2D-taistelupeli, jossa on erikoisliikkeitä ja ohjaintuki. Pelaa yksin, kaverin kanssa samalla koneella tai netissä.",
+      "tech": "JavaScript, tehty tekoälytyökalujen avulla"
+    }
   }
 ]
